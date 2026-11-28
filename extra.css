@@ -1,0 +1,16 @@
+/* Add-on: dimuat setelah style.css. Hanya menambah, tidak mengubah desain asli. */
+.chip.verified, .chip.published { background: var(--ok-soft); color: var(--ok); }
+.chip.submitted, .chip.incomplete, .chip.review, .chip.shortlisted { background: var(--tarp-soft); color: var(--tarp-d); }
+.chip.revision { background: var(--marigold-soft); color: #6B4500; }
+.chip.withdrawn, .chip.closed { background: #E6E8EF; color: var(--ink-2); }
+h1 .chip, h3 .chip { vertical-align: middle; margin-left: 6px; font-stretch: 100%; }
+.notice { padding: 14px 18px; border-left: 4px solid var(--marigold); background: var(--marigold-soft); border-radius: var(--r); margin: 0 0 18px; }
+.notice b { display: block; }
+.notice p { margin: 4px 0 0; }
+.notes { list-style: none; margin: 0; padding: 0; }
+.notes li { padding: 10px 22px; border-top: 1px solid var(--line); font-size: .92rem; }
+.notes li:first-child { border-top: 0; }
+/* baris dengan 3+ tombol: tombol pindah ke baris sendiri */
+.app:has(.act > :nth-child(3)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.app:has(.act > :nth-child(3)) .act { grid-column: 1 / -1; justify-content: flex-start; }
+@media (max-width: 760px) { .app:has(.act > :nth-child(3)) { grid-template-columns: 1fr; } }
