@@ -134,6 +134,8 @@
   const upcomingEvents = () => db.events.filter(e => e.date >= today()).sort((a, b) => a.date.localeCompare(b.date));
   const openOffers = () => db.offers.filter(o => o.deadline >= today()).sort((a, b) => a.deadline.localeCompare(b.deadline));
   const cityPos = c => CITIES[c] || null;
+  const upcomingEvents = () => db.events.filter(e => e.date >= today() && !(window.TT_hidden && window.TT_hidden(e))).sort(...)  // sort tetap seperti aslinya
+  const openOffers = () => db.offers.filter(o => o.deadline >= today() && !(window.TT_hidden && window.TT_hidden(o))).sort(...)
 
   /* ======================= view helpers ======================= */
   const chip = s => `<span class="chip ${esc(s)}">${s === 'pending' ? 'Pending' : s === 'accepted' ? 'Accepted' : 'Rejected'}</span>`;
@@ -202,6 +204,7 @@
     else if (a === 'dashboard') { if (needLogin()) return; html = viewDashboard(u); }
     else if (a === 'new-event') { if (needLogin('organizer')) return; html = viewNewEvent(); }
     else if (a === 'new-offer') { if (needLogin('business')) return; html = viewNewOffer(); }
+    else if (window.TT_routes && window.TT_routes[a]) { html = window.TT_routes[a](parts, query, u); if (html === false) return; }
     else html = view404();
 
     $('#main').innerHTML = html;
@@ -213,6 +216,7 @@
     document.title = pageTitle(a, b);
     if (lastPath !== path) { window.scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
     lastPath = path;
+    if (window.TT_after) window.TT_after(path, u);
   }
   function pageTitle(a, b) {
     const base = 'Titik Temu';
@@ -961,7 +965,7 @@
   };
   document.addEventListener('input', onFilter);
   document.addEventListener('change', onFilter);
-
+  window.TT = { db: () => db, save, render, go, toast, esc, field, options, uid, userById, eventById, offerById, currentUser, fmtDate, budgetRange, cities: Object.keys(CITIES) };
   window.addEventListener('hashchange', render);
   render();
 })();
